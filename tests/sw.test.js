@@ -34,5 +34,7 @@ test("only install opens the cache, and nothing writes to it afterwards", () => 
 });
 
 test("activate clears only this app's old caches, not other apps on the github.io origin", () => {
-  assert.match(read("sw.js"), /k\.startsWith\(PREFIX\) && k !== CACHE/);
+  const sw = read("sw.js");
+  assert.match(sw, /const ours = \(k\) => k\.startsWith\(PREFIX\) \|\| k === "club-distances";/);
+  assert.match(sw, /ours\(k\) && k !== CACHE/);
 });

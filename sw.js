@@ -17,10 +17,13 @@ self.addEventListener("install", (event) => {
 });
 
 // Other apps on this github.io origin keep their caches here too, so only clear our own.
+// v1.0 named its cache "club-distances", without a version.
+const ours = (k) => k.startsWith(PREFIX) || k === "club-distances";
+
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => keys.filter((k) => k.startsWith(PREFIX) && k !== CACHE))
+      .then((keys) => keys.filter((k) => ours(k) && k !== CACHE))
       .then((old) => Promise.all(old.map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   );
